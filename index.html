@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar de Opiniones IA — Analiza el sentimiento de tus clientes</title>
+  <meta name="description" content="Panel que analiza opiniones de clientes con IA: detecta sentimiento, temas y urgencia, y lo muestra en graficos claros. Funciona en el navegador, sin instalar nada." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📡</div>
+      <div>
+        <h1>Radar de Opiniones <span class="ia">IA</span></h1>
+        <p class="tagline">Convierte las <strong>opiniones de tus clientes</strong> en decisiones: sentimiento, temas y urgencia</p>
+      </div>
+    </div>
+    <div class="modo">
+      <span class="modo-label">Motor de analisis:</span>
+      <div class="switch" role="group" aria-label="Selector de motor">
+        <button id="modoLocal" class="switch-btn activo" type="button">Local (sin conexion)</button>
+        <button id="modoIA" class="switch-btn" type="button">IA en la nube</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <!-- Entrada de opiniones -->
+    <section class="panel entrada" aria-labelledby="in-title">
+      <h2 id="in-title">1. Pega las opiniones</h2>
+      <p class="ayuda">Una opinion por linea. Pega comentarios, reseñas o mensajes de soporte de tus clientes.</p>
+      <textarea id="inputOpiniones" rows="6" placeholder="Ej.
+El producto llego rapido y funciona excelente, muy contento.
+Pesimo servicio, llevo una semana esperando respuesta.
+La app esta bien pero es un poco confusa de usar."></textarea>
+      <div class="acciones">
+        <button id="btnAnalizar" class="btn primario" type="button">🔍 Analizar opiniones</button>
+        <button id="btnEjemplo" class="btn secundario" type="button">Cargar ejemplos</button>
+        <button id="btnLimpiar" class="btn fantasma" type="button">Limpiar todo</button>
+      </div>
+      <div id="avisoEntrada" class="aviso-inline" aria-live="polite"></div>
+    </section>
+
+    <!-- Tablero de resultados -->
+    <section id="tablero" class="tablero oculto" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi">
+          <span class="kpi-num" id="kpiTotal">0</span>
+          <span class="kpi-lbl">Opiniones</span>
+        </div>
+        <div class="kpi positivo">
+          <span class="kpi-num" id="kpiPos">0%</span>
+          <span class="kpi-lbl">Positivas</span>
+        </div>
+        <div class="kpi negativo">
+          <span class="kpi-num" id="kpiNeg">0%</span>
+          <span class="kpi-lbl">Negativas</span>
+        </div>
+        <div class="kpi alerta">
+          <span class="kpi-num" id="kpiUrg">0</span>
+          <span class="kpi-lbl">Urgentes</span>
+        </div>
+      </div>
+
+      <div class="graficos">
+        <div class="panel grafico">
+          <h3>Distribucion de sentimiento</h3>
+          <div class="donut-wrap">
+            <svg id="donut" viewBox="0 0 120 120" width="150" height="150" aria-label="Grafico de sentimiento"></svg>
+            <ul id="leyendaDonut" class="leyenda"></ul>
+          </div>
+        </div>
+        <div class="panel grafico">
+          <h3>Temas mas mencionados</h3>
+          <div id="barrasTemas" class="barras"></div>
+        </div>
+      </div>
+
+      <div class="panel tabla-panel">
+        <div class="tabla-head">
+          <h3>Detalle de opiniones</h3>
+          <div class="filtros" id="filtros">
+            <button class="filtro activo" data-f="todas" type="button">Todas</button>
+            <button class="filtro" data-f="positivo" type="button">Positivas</button>
+            <button class="filtro" data-f="neutral" type="button">Neutrales</button>
+            <button class="filtro" data-f="negativo" type="button">Negativas</button>
+          </div>
+        </div>
+        <div id="listaOpiniones" class="lista-opiniones"></div>
+      </div>
+    </section>
+
+    <div id="cargando" class="cargando-box oculto">
+      <span class="spinner"></span> Analizando opiniones...
+    </div>
+  </main>
+
+  <footer class="pie">
+    <span>Proyecto de portafolio full-stack con IA · Analisis de sentimiento, extraccion de temas y panel de datos</span>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

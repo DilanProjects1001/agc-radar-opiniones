@@ -1,0 +1,14 @@
+name = "agc-radar-opiniones"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "."
+
+# Binding de Workers AI: habilita env.AI en las Pages Functions.
+# Gracias a esto la capa de IA no necesita ninguna API key del usuario.
+[ai]
+binding = "AI"
+
+# Base de datos D1: habilita env.DB para guardar y consultar opiniones.
+[[d1_databases]]
+binding = "DB"
+database_name = "agc-radar-opiniones"
+database_id = "477292db-9c80-4afb-b989-672a8d1441cc"
